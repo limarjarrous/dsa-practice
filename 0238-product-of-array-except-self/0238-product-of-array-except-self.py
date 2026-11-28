@@ -1,6 +1,6 @@
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-        answer = [0] * len(nums)
+        answer = [1] * len(nums)
 
         x = 1
         for i in range(0, len(nums)):
