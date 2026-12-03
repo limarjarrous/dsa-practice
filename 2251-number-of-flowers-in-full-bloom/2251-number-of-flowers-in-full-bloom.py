@@ -1,5 +1,6 @@
 class Solution:
     def fullBloomFlowers(self, flowers: list[list[int]], people: list[int]) -> list[int]:
+        '''
         inf = float('inf')
         heapq.heapify(flowers)
         
@@ -31,3 +32,15 @@ class Solution:
             time = min(next_flower, next_end, next_person)
             
         return ans
+        '''
+
+        starts = sorted(s for s, _ in flowers)
+        ends = sorted(e for _, e in flowers)
+
+        res = []
+        for t in people:
+            bloomed = bisect_right(starts, t)
+            died = bisect_left(ends, t)
+            res.append(bloomed - died)
+        
+        return res
