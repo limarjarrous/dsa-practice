@@ -11,13 +11,6 @@ class Solution:
             if not node:
                 return 0
             
-            left, right = 0, 0
-
-            if node.left:
-                left = dfs(node.left)
-            if node.right:
-                right = dfs(node.right)
-            
-            return 1 + max(left, right)
+            return 1 + max(dfs(node.left), dfs(node.right))
         
         return dfs(root)
