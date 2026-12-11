@@ -12,5 +12,5 @@ class Solution:
                 total_subarrays += freq[remaining]
                 
             freq[current_sum] = freq.get(current_sum, 0) + 1
-            
+
         return total_subarrays
