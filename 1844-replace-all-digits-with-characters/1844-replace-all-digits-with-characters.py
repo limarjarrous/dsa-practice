@@ -1,14 +1,12 @@
 class Solution:
     def replaceDigits(self, s: str) -> str:
-        res = []
+        n = len(s)
+        res = list(s)
         ch = ord('a')
 
-        for x in s:
-            if x.isdigit():
-                new_ch = chr(ch + int(x) + ord('a'))
-                res.append(new_ch)
-            else:
-                ch = ord(x) - ord('a')
-                res.append(x)
-        
+        for i in range(1, n, 2):
+            ch = ord(s[i - 1]) - ord('a')
+            new_ch = chr(ch + int(s[i]) + ord('a'))
+            res[i] = new_ch
+            
         return ''.join(res)
